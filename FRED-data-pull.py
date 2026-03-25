@@ -1,25 +1,25 @@
-# master_data_pull.py
+# DEMO PYTHON FILE CODE for pulling FRED data and saving to CSVs 
+# (doesnt need to be run more than once or used for the notebook in dir)
 # Purpose: Pull every FRED series needed for the stagflation-lite
-# presentation and save to CSV. Run this once before building any charts.
-# All charts will read from these CSVs — not from the API directly.
+# All charts will read from these CSVs not from the API directly.
 
 import os
 import pandas as pd
 from fredapi import Fred
 from dotenv import load_dotenv
 
-# ── Load API key from .env ──────────────────────────────────────────────────
+# Load API key from .env 
 load_dotenv()
 fred = Fred(api_key=os.getenv("FRED_API_KEY"))
 
-# ── Date range ──────────────────────────────────────────────────────────────
+# Date range 
 # Starting 2018 gives you pre-COVID baseline, COVID shock, recovery, and now
 START = "2018-01-01"
 
-# ── Output folder ───────────────────────────────────────────────────────────
+# Output folder 
 os.makedirs("data", exist_ok=True)
 
-# ── Series dictionary ───────────────────────────────────────────────────────
+# Series dictionary 
 # Format: "FRED_SERIES_ID": "your_descriptive_filename"
 # Grouped by which chart they feed into
 
@@ -55,7 +55,7 @@ series = {
 
 }
 
-# ── Pull and save each series ────────────────────────────────────────────────
+# Pull and save each series 
 print("Starting data pull from FRED...\n")
 
 failed = []
@@ -72,7 +72,7 @@ for series_id, filename in series.items():
         print(f"  ✗  {series_id:<25} → FAILED: {e}")
         failed.append(series_id)
 
-# ── Summary ──────────────────────────────────────────────────────────────────
+# Summary: 
 print(f"\nDone. {len(series) - len(failed)}/{len(series)} series pulled successfully.")
 
 if failed:
